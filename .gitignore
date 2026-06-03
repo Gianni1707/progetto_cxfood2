@@ -1,0 +1,14 @@
+# Dipendenze
+node_modules/
+
+# Sessione WhatsApp (credenziali equivalenti a una password: MAI committare)
+auth_info/
+
+# Dati e segreti
+.env
+cookies.txt
+downloads/
+storie_log.txt
+
+# Sistema
+.DS_Store

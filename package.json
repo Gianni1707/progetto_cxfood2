@@ -1,0 +1,18 @@
+{
+  "name": "bot-mensa-whatsapp",
+  "version": "1.0.0",
+  "description": "Bot WhatsApp per inoltrare automaticamente le storie Instagram di @cx_food agli iscritti.",
+  "main": "bot.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node bot.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@whiskeysockets/baileys": "^6.7.9",
+    "dotenv": "^16.4.5",
+    "node-cron": "^3.0.3",
+    "pino": "^9.5.0",
+    "qrcode-terminal": "^0.12.0"
+  }
+}

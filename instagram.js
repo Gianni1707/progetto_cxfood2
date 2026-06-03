@@ -58,9 +58,7 @@ function scaricaStorie() {
 
     log("Eseguo: gallery-dl " + args.join(" "));
 
-    // shell:true su Windows: assicura che l'ambiente (PATH, %APPDATA%) e la
-    // risoluzione di gallery-dl siano gli stessi del terminale.
-    const proc = spawn("gallery-dl", args, { shell: process.platform === "win32" });
+    const proc = spawn("gallery-dl", args);
 
     let stdout = "";
     let stderr = "";

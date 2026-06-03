@@ -13,8 +13,11 @@ const BASE_DIR = __dirname;
 const env = process.env;
 
 module.exports = {
-  // Account Instagram monitorato
-  USERNAME: env.USERNAME || "cx_food",
+  // Account Instagram monitorato.
+  // NB: si legge da IG_USERNAME, NON da USERNAME: su Windows USERNAME e' una
+  // variabile d'ambiente di sistema (il nome utente di Windows) che
+  // sovrascriverebbe questo valore.
+  USERNAME: env.IG_USERNAME || "cx_food",
 
   // Gruppo WhatsApp di destinazione (JID, es. "120363xxxxxxxxxxxx@g.us").
   // Vuoto = il bot non pubblica nulla: scrivi /id nel gruppo per ottenerne

@@ -22,7 +22,8 @@ gallery-dl --version   # verifica che sia nel PATH
 ```
 
 ## Configurazione
-- (Opzionale) Copia `.env.example` in `.env` per sovrascrivere i default (`USERNAME`, percorsi, intervalli...). Senza `.env` valgono i default in `config.js`.
+- (Opzionale) Copia `.env.example` in `.env` per sovrascrivere i default (`IG_USERNAME`, percorsi, intervalli...). Senza `.env` valgono i default in `config.js`.
+  - ⚠️ Su Windows l'account Instagram si imposta con **`IG_USERNAME`**, non `USERNAME` (quest'ultima è una variabile di sistema riservata di Windows).
 - Procurati `cookies.txt` di una sessione Instagram autenticata (le storie non sono visibili senza login). Vedi la sezione **Cookie Instagram**.
 
 ## Avvio

@@ -28,12 +28,6 @@ module.exports = {
     env.ARCHIVE_FILE || path.join(BASE_DIR, "downloads", "storie_archive.txt"),
   LOG_FILE: env.LOG_FILE || path.join(BASE_DIR, "storie_log.txt"),
 
-  // Config di gallery-dl: contiene il post-processor "mtime" che imposta la
-  // data del file alla data reale della storia. Se il file non esiste,
-  // gallery-dl viene lanciato senza --config (mtime = istante del download).
-  GALLERYDL_CONFIG:
-    env.GALLERYDL_CONFIG || path.join(BASE_DIR, "gallery-dl.conf"),
-
   // Sessione WhatsApp (equivalente dei "cookie": va tenuta privata)
   AUTH_DIR: env.AUTH_DIR || path.join(BASE_DIR, "auth_info"),
 

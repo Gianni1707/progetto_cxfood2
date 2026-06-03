@@ -11,7 +11,6 @@ const {
   DOWNLOAD_DIR,
   COOKIES_FILE,
   ARCHIVE_FILE,
-  GALLERYDL_CONFIG,
   USERNAME,
   ETA_MAX_ORE,
   MEDIA_EXT,
@@ -51,13 +50,8 @@ function scaricaStorie() {
       ARCHIVE_FILE,
       "--sleep-request",
       "3",
+      `https://www.instagram.com/stories/${USERNAME}/`,
     ];
-    // Usa la config con il post-processor "mtime" solo se il file esiste,
-    // cosi' un'eventuale assenza non blocca i download.
-    if (fs.existsSync(GALLERYDL_CONFIG)) {
-      args.push("--config", GALLERYDL_CONFIG);
-    }
-    args.push(`https://www.instagram.com/stories/${USERNAME}/`);
 
     const proc = spawn("gallery-dl", args);
 
@@ -86,8 +80,8 @@ function scaricaStorie() {
       if (stderr.trim()) log("gallery-dl (err): " + stderr.trim());
 
       const dopo = snapshotFiles(DOWNLOAD_DIR);
-      // Ordina per data reale della storia (mtime impostato dal post-processor),
-      // cosi' vengono pubblicate nell'ordine di pubblicazione originale.
+      // Ordina per mtime (ordine di download), cosi' le storie vengono
+      // pubblicate piu' o meno nell'ordine in cui sono state postate.
       const nuovi = [...dopo]
         .filter((f) => !prima.has(f) && isMedia(f))
         .map((f) => {

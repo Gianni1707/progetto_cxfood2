@@ -49,12 +49,10 @@ Comandi di servizio (funzionano anche senza `/`):
    ```bash
    gallery-dl -d ./downloads --cookies ./cookies.txt \
      --download-archive ./downloads/storie_archive.txt \
-     --sleep-request 3 --config ./gallery-dl.conf \
-     https://www.instagram.com/stories/cx_food/
+     --sleep-request 3 https://www.instagram.com/stories/cx_food/
    ```
    - `--download-archive` annota gli ID già scaricati → niente doppioni.
    - `--sleep-request 3` evita il rate-limit di Instagram.
-   - `--config ./gallery-dl.conf` attiva il post-processor **`mtime`**, che imposta la data del file (`mtime`) alla **data reale della storia** invece che all'istante del download. Così l'ordine cronologico, la soglia delle 24h e le caption (es. *"Storia @cx_food - 12:30 del 02/06"*) usano la data effettiva di pubblicazione.
 2. Il bot capisce quali file sono **nuovi** confrontando lo snapshot della cartella prima/dopo l'esecuzione, e li pubblica nel gruppo `TARGET_GROUP_JID` (con una piccola pausa tra una storia e l'altra).
 3. **Pulizia notturna** (default 22:00): cancella i media più vecchi di `ETA_MAX_ORE` ore, tenendo l'archivio anti-duplicati.
 
@@ -79,7 +77,6 @@ I cookie **scadono** (settimane, o subito se Instagram rileva un IP nuovo / un l
 | `instagram.js` | `gallery-dl`, rilevamento file nuovi, pulizia |
 | `config.js` | Configurazione (con override da `.env`) |
 | `logger.js` | Log su console + file |
-| `gallery-dl.conf` | Config di gallery-dl: post-processor `mtime` (data reale della storia) |
 
 ## Sicurezza
 - Non committare mai `auth_info/`, `cookies.txt`, `.env` (già in `.gitignore`): equivalgono a credenziali.

@@ -64,9 +64,9 @@ function inFinestra() {
 
 // ---------- Pubblicazione storie ----------
 function captionPer(filepath) {
-  // Uso l'mtime del file, che grazie al post-processor "mtime" di gallery-dl
-  // (vedi gallery-dl.conf) corrisponde alla data REALE di pubblicazione della
-  // storia, non all'istante del download.
+  // Uso l'mtime del file (istante in cui la storia e' stata scaricata): e'
+  // una buona approssimazione, dato che il bot controlla spesso, ed e'
+  // comunque meglio dell'ora attuale per non dare date fuorvianti.
   try {
     const ts = fs.statSync(filepath).mtime;
     const p2 = (n) => String(n).padStart(2, "0");

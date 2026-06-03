@@ -41,7 +41,10 @@ function scaricaStorie() {
     fs.mkdirSync(DOWNLOAD_DIR, { recursive: true });
     const prima = snapshotFiles(DOWNLOAD_DIR);
 
-    const args = [
+    const args = [];
+    // Verbose opzionale per diagnosi: avvia con DEBUG_GALLERYDL=1
+    if (process.env.DEBUG_GALLERYDL === "1") args.push("-v");
+    args.push(
       "-d",
       DOWNLOAD_DIR,
       "--cookies",
@@ -50,10 +53,14 @@ function scaricaStorie() {
       ARCHIVE_FILE,
       "--sleep-request",
       "3",
-      `https://www.instagram.com/stories/${USERNAME}/`,
-    ];
+      `https://www.instagram.com/stories/${USERNAME}/`
+    );
 
-    const proc = spawn("gallery-dl", args);
+    log("Eseguo: gallery-dl " + args.join(" "));
+
+    // shell:true su Windows: assicura che l'ambiente (PATH, %APPDATA%) e la
+    // risoluzione di gallery-dl siano gli stessi del terminale.
+    const proc = spawn("gallery-dl", args, { shell: process.platform === "win32" });
 
     let stdout = "";
     let stderr = "";
